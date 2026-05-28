@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dyasten Sari-Sari Store</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#070b16;
+    color:white;
+}
+
+/* HEADER */
+
+header{
+    background:#0b1220;
+    padding:15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #1e2c4f;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+/* BRANDING LOGO */
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.new-logo{
+    position:relative;
+    width:65px;
+    height:65px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.ring{
+    position:absolute;
+    width:65px;
+    height:65px;
+    border-radius:20px;
+    background:
+    linear-gradient(135deg,#00c6ff,#7f5cff,#00e0ff);
+    transform:rotate(45deg);
+    box-shadow:
+    0 0 15px #00c6ff,
+    0 0 35px #7f5cff,
+    0 0 50px rgba(0,198,255,0.7);
+    animation:glow 3s infinite alternate;
+}
+
+.diamond-box{
+    position:absolute;
+    width:42px;
+    height:42px;
+    border-radius:14px;
+    background:#0b1220;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:2;
+    box-shadow:
+    inset 0 0 10px rgba(255,255,255,0.1),
+    0 0 15px rgba(0,198,255,0.5);
+}
+
+.diamond-box span{
+    font-size:24px;
+    font-weight:bold;
+    background:linear-gradient(135deg,#00c6ff,#7f5cff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.logo-text h1{
+    font-size:24px;
+    letter-spacing:2px;
+    font-weight:800;
+}
+
+.logo-text p{
+    color:#66b3ff;
+    font-size:11px;
+    letter-spacing:1px;
+}
+
+@keyframes glow{
+0%{
+    transform:rotate(45deg) scale(1);
+}
+100%{
+    transform:rotate(45deg) scale(1.08);
+}
+}
+
+/* MENU STYLE */
+.menu a{
+    color:white;
+    text-decoration:none;
+    margin:0 10px;
+    font-size:16px;
+    transition: 0.3s;
+}
+.menu a:hover{
+    color:#00c6ff;
+    text-shadow: 0 0 8px #00c6ff;
+}
+
+/* HERO SECTION - BANNER BACKGROUND */
+.hero{
+    position: relative;
+    background: 
+        linear-gradient(rgba(11, 18, 32, 0.5), rgba(7, 11, 22, 0.85)),
+        url('bg.png'); 
+    background-size: cover;
+    background-position: center;
+    padding: 100px 20px 120px 20px;
+    text-align: center;
+    border-bottom: 2px solid #1e2c4f;
+    overflow: hidden;
+}
+
+/* Cyber grid decorative lines inside hero */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(30, 44, 79, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 44, 79, 0.15) 1px, transparent 1px);
+    background-size: 30px 30px;
+    background-position: center top;
+    opacity: 0.8;
+}
+
+.hero h2{
+    font-size:44px;
+    margin-bottom:12px;
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 0 20px rgba(0, 198, 255, 0.6);
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.hero p{
+    color:#ffffff;
+    max-width:520px;
+    margin:auto;
+    position: relative;
+    z-index: 2;
+    font-size: 16px;
+    line-height: 1.6;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.9);
+}
+
+/* MAIN CARD */
+
+.container{
+    padding:20px;
+}
+
+.card{
+    background:#0f1626;
+    border: 1px solid #1e2c4f;
+    border-radius:25px;
+    padding:25px;
+    margin-top:-75px;
+    position:relative;
+    z-index:5;
+    box-shadow:0 15px 35px rgba(0,0,0,0.7);
+}
+
+/* FIXED LOGO WITHOUT REDUNDANT TEXT */
+.center-logo-box {
+    width: 95px;
+    height: 95px;
+    margin: auto;
+    border-radius: 28px;
+    background: #0b1220; 
+    border: 2px solid #00c6ff; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 
+        0 0 25px rgba(0, 198, 255, 0.5),
+        0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Cyan/Silver Esports Stylized Font */
+.css-ml-shield {
+    font-size: 26px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    background: linear-gradient(135deg, #ffffff 0%, #00c6ff 60%, #0072ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0px 0px 8px rgba(0, 198, 255, 0.6);
+}
+
+.card h2{
+    text-align:center;
+    margin-top:18px;
+    font-size:32px;
+    letter-spacing: 0.5px;
+}
+
+.card p{
+    text-align:center;
+    color:#66b3ff;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.badges{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-top:20px;
+}
+
+.badge{
+    padding:10px 15px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.blue{background:#0d6efd;}
+.green{background:#16a34a;}
+.red{background:#dc2626;}
+.yellow{
+    background:#facc15;
+    color:black;
+}
+
+/* INFO */
+
+.info{
+    background:#0b1324;
+    padding:18px;
+    border-radius:18px;
+    margin-top:25px;
+    line-height:1.8;
+    color:#ddd;
+    border: 1px solid #15223b;
+}
+
+/* FORM STYLING */
+
+.form{
+    margin-top:25px;
+}
+
+.form h3{
+    margin-top:30px;
+    margin-bottom:12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:18px;
+}
+
+/* STEP NUMBER INDICATOR */
+.step-num {
+    background: #00c6ff;
+    color: #070b16;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* HORIZONTAL SIDE-BY-SIDE ID INPUTS */
+.id-input-group {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+}
+
+.id-input-group input {
+    flex: 1;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:1px solid #1e2c4f;
+    border-radius:15px;
+    margin-bottom:10px;
+    background:#16213e;
+    color:white;
+    font-size:15px;
+    transition: 0.3s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #00c6ff;
+    box-shadow: 0 0 10px rgba(0, 198, 255, 0.3);
+}
+
+.input-desc {
+    font-size: 12px;
+    color: #8892b0;
+    margin-top: -5px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+/* DIAMOND CARDS BUNDLES */
+
+.packages{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-top:15px;
+}
+
+.package{
+    background:#16213e;
+    border-radius:18px;
+    padding:20px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+    position:relative;
+    overflow:hidden;
+    border:2px solid transparent;
+}
+
+/* GLOW BORDER EFFECT */
+
+.package::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    border-radius:18px;
+    background:linear-gradient(
+    90deg,
+    #00c6ff,
+    #7f5cff,
+    #00c6ff
+    );
+    z-index:-1;
+    opacity:0;
+    transition:0.4s;
+}
+
+.package:hover{
+    transform:translateY(-5px) scale(1.03);
+    box-shadow:
+    0 0 15px #00c6ff,
+    0 0 30px #7f5cff;
+}
+
+.package:hover::before{
+    opacity:1;
+}
+
+/* Active Highlight Elements Selector */
+.package.active, .pm-item.active {
+    border-color: #00c6ff !important;
+    background: #1f2d5a;
+    box-shadow: 0 0 15px rgba(0, 198, 255, 0.4);
+}
+
+.package h4{
+    font-size:21px;
+    margin-bottom:8px;
+}
+
+.package p{
+    color:#69c0ff;
+    font-size:18px;
+}
+
+/* PAYMENT GATEWAYS LIST */
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.pm-item {
+    background: #16213e;
+    border: 1px solid #23355e;
+    border-radius: 15px;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.pm-item:hover {
+    background: #1c2a50;
+    border-color: #7f5cff;
+}
+
+.pm-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.pm-logo-box {
+    background: white;
+    color: #070b16;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 900;
+    font-size: 14px;
+    min-width: 80px;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.pm-logo-box.gcash { color: #0056ff; font-style: italic; }
+.pm-logo-box.maya { color: #00e676; background: #000; }
+.pm-logo-box.qrph { color: #e65100; }
+
+.pm-name {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.pm-price {
+    color: #69c0ff;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* PROMO VOUCHER HOLDER */
+.voucher-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.voucher-container input {
+    margin-bottom: 0;
+}
+
+.apply-btn {
+    background: #7f5cff;
+    color: white;
+    border: none;
+    padding: 0 25px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.apply-btn:hover {
+    background: #00c6ff;
+    box-shadow: 0 0 10px #00c6ff;
+}
+
+.subtext {
+    color: #8892b0;
+    font-size: 13px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.subtext a {
+    color: #00c6ff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* FIXED BOTTOM STICKY CHECKOUT DISPLAY DRAWER BAR */
+.checkout-bar {
+    margin-top: 40px;
+    background: #0b1324;
+    border: 1px solid #1e2c4f;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.checkout-badge {
+    background: #00e676;
+    color: #070b16;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.checkout-body {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price-display-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.price-display-wrapper .total-price {
+    font-size: 24px;
+    font-weight: bold;
+    color: #00c6ff;
+}
+
+.price-display-wrapper .items-desc {
+    font-size: 13px;
+    color: #8892b0;
+    margin-top: 2px;
+}
+
+/* CHECKOUT ACTION BUTTON */
+.buy-btn{
+    padding: 15px 35px;
+    border:none;
+    border-radius: 14px;
+    background: linear-gradient(90deg,#7f5cff,#00c6ff);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(0, 198, 255, 0.4);
+}
+
+.buy-btn:hover{
+    transform: scale(1.03);
+    box-shadow: 0 0 25px #00c6ff;
+}
+
+/* FOOTER SETUP */
+
+footer{
+    background:#0b1120;
+    padding:35px 20px;
+    margin-top:40px;
+    border-top: 1px solid #1e2c4f;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns: 2fr 1fr 1fr; /* Ginawang 3 columns para sa Legality */
+    gap:25px;
+}
+
+footer h3{
+    margin-bottom:12px;
+    color:#64b5ff;
+    font-size: 16px;
+}
+
+footer p{
+    color:#ccc;
+    margin-bottom:10px;
+    font-size: 14px;
+}
+
+.footer-links{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-links a{
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover{
+    color: #00c6ff;
+}
+
+.copy{
+    text-align:center;
+    margin-top:35px;
+    color:#888;
+    font-size:14px;
+    border-top: 1px solid #15223b;
+    padding-top: 20px;
+}
+
+/* RESPONSIVE SYSTEM VIEWPORTS */
+
+@media(max-width:768px){
+    .footer-grid{
+        grid-template-columns: 1fr; /* Isang column na lang kapag mobile para malinis */
+        gap: 20px;
+    }
+}
+
+@media(max-width:600px){
+
+.hero h2{
+    font-size:30px;
+}
+
+.packages{
+    grid-template-columns:1fr 1fr;
+}
+.menu a{
+    font-size:14px;
+    margin:0 5px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+<div class="new-logo">
+<div class="ring"></div>
+<div class="diamond-box"><span>D</span></div>
+</div>
+<div class="logo-text">
+<h1>DYASTEN</h1>
+<p>SARI-SARI STORE</p>
+</div>
+</div>
+<div class="menu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+</div>
+</header>
+
+<section class="hero">
+<h2>ML Diamond Top Up</h2>
+<p>Fast and secure Mobile Legends top up with instant delivery and affordable prices.</p>
+</section>
+
+<div class="container">
+<div class="card">
+
+<!-- MALINIS NA LOGO: "MLBB" LANG ANG NAKASULAT -->
+<div class="center-logo-box">
+    <div class="css-ml-shield">MLBB</div>
+</div>
+
+<h2>Mobile Legends</h2>
+<p>Philippines Region</p>
+<div class="badges">
+<div class="badge blue">⚡ Fast Process</div>
+<div class="badge green">✔ Secure Payment</div>
+<div class="badge red">📞 24/7 Support</div>
+<div class="badge yellow">💎 Cheap Diamonds</div>
+</div>
+
+<div class="info">
+<b>How to Buy:</b><br><br>
+• Enter your User ID & Zone ID<br>
+• Choose your diamond package<br>
+• Complete payment<br>
+• Diamonds will be sent instantly
+</div>
+
+<div class="form">
+<!-- STEP 1: PLAYER GAME ACCOUNT CODES -->
+<h3><span class="step-num">1</span> Enter User ID and Zone ID</h3>
+<div class="id-input-group">
+    <input type="text" id="userId" placeholder="123456789">
+    <input type="text" id="zoneId" placeholder="1234">
+</div>
+<p class="input-desc">Click the profile menu on the top-right corner on the game's menu to see your ID. Please ensure your ID belongs to the Philippines server.</p>
+
+<!-- STEP 2: SELECT VARIANT ITEMS BUNDLES -->
+<h3><span class="step-num">2</span> Select Diamonds</h3>
+<div class="packages">
+<div class="package" data-amount="5" data-baseprice="5.01"><h4>💎 5</h4><p>₱5.01</p></div>
+<div class="package" data-amount="11" data-baseprice="9.50"><h4>💎 11</h4><p>₱9.50</p></div>
+<div class="package" data-amount="22" data-baseprice="19.00"><h4>💎 22</h4><p>₱19.00</p></div>
+<div class="package" data-amount="56" data-baseprice="47.74"><h4>💎 56</h4><p>₱47.74</p></div>
+<div class="package" data-amount="168" data-baseprice="143.22"><h4>💎 168</h4><p>₱143.22</p></div>
+<div class="package" data-amount="336" data-baseprice="287.81"><h4>💎 336</h4><p>₱287.81</p></div>
+<div class="package" data-amount="403" data-baseprice="345.38"><h4>💎 403</h4><p>₱345.38</p></div>
+<div class="package" data-amount="1096" data-baseprice="939.45"><h4>💎 1096</h4><p>₱939.45</p></div>
+</div>
+
+<!-- STEP 3: FINANCIAL SETTLEMENT GATEWAYS -->
+<h3><span class="step-num">3</span> Choose payment method</h3>
+<div class="payment-methods">
+    <div class="pm-item" data-method="GCash">
+        <div class="pm-left">
+            <div class="pm-logo-box gcash">GCash</div>
+            <div class="pm-name">GCash</div>
+        </div>
+        <div class="pm-price" id="price-gcash">₱0.00</div>
+    </div>
+    
+    <div class="pm-item" data-method="Maya">
+        <div class="pm-left">
+            <div class="pm-logo-box maya">Maya</div>
+            <div class="pm-name">Maya</div>
+        </div>
+        <div class="pm-price" id="price-maya">₱0.00</div>
+    </div>
+
+    <div class="pm-item" data-method="QR Ph">
+        <div class="pm-left">
+            <div class="pm-logo-box qrph">QR Ph</div>
+            <div class="pm-name">QR Ph</div>
+        </div>
+        <div class="pm-price" id="price-qrph">₱0.00</div>
+    </div>
+</div>
+
+<!-- STEP 4: CUSTOMER MAIL RECEIPT VERIFICATION -->
+<h3><span class="step-num">4</span> Enter Email Address <i>(Mandatory)</i></h3>
+<input type="email" id="userEmail" placeholder="example@gmail.com">
+<p class="input-desc">Transaction details will be sent to your email.</p>
+
+<!-- STEP 5: REDEEM PROMO CODE FIELD -->
+<h3><span class="step-num">5</span> Enter Redeem Code <i>(Optional)</i></h3>
+<p class="input-desc" style="margin-bottom: 8px;">Get better prices with a redeem code</p>
+<div class="voucher-container">
+    <input type="text" id="voucherCode" placeholder="Enter the code here">
+    <button type="button" class="apply-btn" id="applyVoucherBtn">Use Promo</button>
+</div>
+
+<!-- STEP 6: BACKUP COMMUNICATIONS -->
+<h3><span class="step-num">6</span> Enter Contact Info <i>(Optional)</i></h3>
+<input type="text" id="userWhatsApp" placeholder="Enter your WhatsApp number">
+
+<!-- TERMS DISCLAIMERS SUBTEXT (CONNECTED TO terms.html) -->
+<p class="subtext" style="text-align: center; margin-top: 25px;">
+    By clicking <b>Buy Now</b>, you agree to the applied <a href="terms.html">Terms & Conditions</a>
+</p>
+
+<!-- BILLING CHECKOUT SUMMARY DRAWER BAR -->
+<div class="checkout-bar">
+    <div class="checkout-badge">
+        <span>✔</span> Final price, no added fees!
+    </div>
+    <div class="checkout-body">
+        <div class="price-display-wrapper">
+            <span class="total-price" id="summary-total">₱0.00</span>
+            <span class="items-desc" id="summary-text">0 Diamonds, No payment selected</span>
+        </div>
+        <button class="buy-btn" id="checkoutBtn">Buy</button>
+    </div>
+</div>
+
+</div>
+</div>
+</div>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h3>About Store</h3>
+<p>Dyasten Sari-Sari Store provides affordable and instant game top up services for Filipino gamers.</p>
+</div>
+<div>
+<h3>Payment Methods</h3>
+<p>GCash, Maya, Bank Transfer</p>
+</div>
+<!-- BAGONG SECTION GAYA NG NASA REFERENCE MO -->
+<div>
+<h3>Legality</h3>
+<div class="footer-links">
+    <a href="terms.html">Terms & Conditions</a>
+</div>
+</div>
+</div>
+<div class="copy">© 2026 DYASTEN SARI-SARI STORE</div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const packages = document.querySelectorAll('.package');
+    const paymentItems = document.querySelectorAll('.pm-item');
+    const buyBtn = document.getElementById('checkoutBtn');
+    const applyVoucherBtn = document.getElementById('applyVoucherBtn');
+    
+    let selectedDiamonds = null;
+    let selectedPrice = 0;
+    let selectedPayment = null;
+
+    packages.forEach(pkg => {
+        pkg.addEventListener('click', () => {
+            packages.forEach(p => p.classList.remove('active'));
+            pkg.classList.add('active');
+            
+            selectedDiamonds = pkg.getAttribute('data-amount');
+            selectedPrice = parseFloat(pkg.getAttribute('data-baseprice'));
+            
+            document.getElementById('price-gcash').innerText = `₱${selectedPrice.toFixed(2)}`;
+            document.getElementById('price-maya').innerText = `₱${selectedPrice.toFixed(2)}`;
+            document.getElementById('price-qrph').innerText = `₱${selectedPrice.toFixed(2)}`;
+            
+            updateSummary();
+        });
+    });
+
+    paymentItems.forEach(item => {
+        item.addEventListener('click', () => {
+            paymentItems.forEach(p => p.classList.remove('active'));
+            item.classList.add('active');
+            selectedPayment = item.getAttribute('data-method');
+            updateSummary();
+        });
+    });
+
+    function updateSummary() {
+        const summaryText = document.getElementById('summary-text');
+        const summaryTotal = document.getElementById('summary-total');
+        
+        if(selectedDiamonds) {
+            summaryTotal.innerText = `₱${selectedPrice.toFixed(2)}`;
+            summaryText.innerText = `${selectedDiamonds} Diamonds, ${selectedPayment ? 'via ' + selectedPayment : 'Select Payment'}`;
+        } else {
+            summaryTotal.innerText = "₱0.00";
+            summaryText.innerText = "0 Diamonds, No payment selected";
+        }
+    }
+
+    applyVoucherBtn.addEventListener('click', () => {
+        const code = document.getElementById('voucherCode').value.trim();
+        if(code) {
+            alert(`Promo Code "${code}" evaluated!`);
+        } else {
+            alert("Please input a promo code first.");
+        }
+    });
+
+    buyBtn.addEventListener('click', () => {
+        const userId = document.getElementById('userId').value.trim();
+        const zoneId = document.getElementById('zoneId').value.trim();
+        const email = document.getElementById('userEmail').value.trim();
+        const whatsapp = document.getElementById('userWhatsApp').value.trim();
+
+        if (!userId || !zoneId) {
+            alert('Please check your Account User ID & Zone ID values.');
+            return;
+        }
+        if (!selectedDiamonds) {
+            alert('Please pick a bundle package amount first.');
+            return;
+        }
+        if (!selectedPayment) {
+            alert('Please select a payment gateway option.');
+            return;
+        }
+        if (!email) {
+            alert('Please verify your mandatory confirmation E-mail.');
+            return;
+        }
+
+        let receiptSummary = `✅ Registration Order Checked!\n\nUser Profile: ${userId} (${zoneId})\nPackage: 💎 ${selectedDiamonds} Diamonds\nGateway: ${selectedPayment}\nNotification Email: ${email}`;
+        if(whatsapp) {
+            receiptSummary += `\nWhatsApp Number: ${whatsapp}`;
+        }
+        alert(receiptSummary + "\n\nForwarding checkout request details safely...");
+    });
+});
+</script>
+
+</body>
+</html>

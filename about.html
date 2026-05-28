@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - Dyasten Sari-Sari Store</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#070b16;
+    color:white;
+    line-height: 1.6;
+}
+
+/* HEADER */
+header{
+    background:#0b1220;
+    padding:15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #1e2c4f;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{ display:flex; align-items:center; gap:14px; }
+.new-logo{ position:relative; width:65px; height:65px; display:flex; justify-content:center; align-items:center; }
+.ring{ position:absolute; width:65px; height:65px; border-radius:20px; background: linear-gradient(135deg,#00c6ff,#7f5cff,#00e0ff); transform:rotate(45deg); box-shadow: 0 0 15px #00c6ff, 0 0 35px #7f5cff; }
+.diamond-box{ position:absolute; width:42px; height:42px; border-radius:14px; background:#0b1220; display:flex; justify-content:center; align-items:center; z-index:2; }
+.diamond-box span{ font-size:24px; font-weight:bold; background:linear-gradient(135deg,#00c6ff,#7f5cff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.logo-text h1{ font-size:24px; letter-spacing:2px; font-weight:800; }
+.logo-text p{ color:#66b3ff; font-size:11px; letter-spacing:1px; }
+
+.menu a{ color:white; text-decoration:none; margin:0 10px; font-size:16px; transition: 0.3s; }
+.menu a:hover{ color:#00c6ff; text-shadow: 0 0 8px #00c6ff; }
+
+/* HERO SECTION */
+.hero{
+    background: linear-gradient(rgba(11, 18, 32, 0.6), rgba(7, 11, 22, 0.9));
+    padding: 60px 20px;
+    text-align: center;
+    border-bottom: 1px solid #1e2c4f;
+}
+
+.hero h2{
+    font-size: 38px;
+    background: linear-gradient(135deg, #ffffff, #00c6ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+/* ABOUT CONTENT */
+.container{ max-width: 800px; margin: 40px auto; padding: 0 20px; }
+.about-card{ background:#0f1626; border: 1px solid #1e2c4f; border-radius:25px; padding:40px; box-shadow:0 15px 35px rgba(0,0,0,0.7); }
+.about-card h3 { font-size: 22px; color: #00c6ff; margin-top: 25px; margin-bottom: 12px; }
+.about-card p { color: #b4c6ef; font-size: 15px; margin-bottom: 15px; text-align: justify; }
+
+.title-line { width: 60px; height: 4px; background: #00c6ff; margin-bottom: 30px; border-radius: 2px; box-shadow: 0 0 10px #00c6ff; }
+
+/* UPGRADED STATS GRID (Para hindi boring katulad sa 16081.jpg) */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.stat-box {
+    background: linear-gradient(145deg, #111a2e, #0a1122);
+    border: 1px solid #1e3563;
+    padding: 25px 15px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Neon Glow Hover Effect */
+.stat-box:hover {
+    transform: translateY(-5px);
+    border-color: #00c6ff;
+    box-shadow: 0 0 25px rgba(0, 198, 255, 0.25);
+}
+
+.stat-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: inline-block;
+    filter: drop-shadow(0 0 8px rgba(0, 198, 255, 0.6));
+}
+
+.stat-box h4 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #00c6ff, #7f5cff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+    text-shadow: 0 0 15px rgba(127, 92, 255, 0.2);
+}
+
+.stat-box p {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 0;
+    text-align: center;
+    opacity: 0.85;
+}
+
+/* FOOTER */
+footer{ background:#0b1120; padding:35px 20px; margin-top:60px; border-top: 1px solid #1e2c4f; }
+.footer-grid{ display:grid; grid-template-columns: 2fr 1fr 1fr; gap:25px; }
+footer h3{ margin-bottom:12px; color:#64b5ff; font-size: 16px; }
+footer p{ color:#ccc; margin-bottom:10px; font-size: 14px; }
+.footer-links{ display: flex; flex-direction: column; gap: 8px; }
+.footer-links a{ color: #ccc; text-decoration: none; font-size: 14px; transition: 0.3s; }
+.footer-links a:hover{ color: #00c6ff; }
+.copy{ text-align:center; margin-top:35px; color:#888; font-size:14px; border-top: 1px solid #15223b; padding-top: 20px; }
+
+@media(max-width:768px){ 
+    .footer-grid { grid-template-columns: 1fr; gap: 20px; } 
+    .stats-grid { grid-template-columns: 1fr; gap: 15px; } /* Stacked pa rin sa mobile pero may spacing at responsive glow */
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">
+<div class="new-logo">
+<div class="ring"></div>
+<div class="diamond-box"><span>D</span></div>
+</div>
+<div class="logo-text">
+<h1>DYASTEN</h1>
+<p>SARI-SARI STORE</p>
+</div>
+</div>
+<div class="menu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="mailto:dyastensarisaristore@gmail.com">Contact</a>
+</div>
+</header>
+
+<section class="hero">
+    <h2>About Our Store</h2>
+    <p style="color: #8892b0;">Get to know the story behind Dyasten Sari-Sari Store.</p>
+</section>
+
+<div class="container">
+    <div class="about-card">
+        <h3 style="margin-top:0;">Our Story</h3>
+        <div class="title-line"></div>
+        
+        <p>Dyasten Sari-Sari Store started with a simple vision: to provide fast, safe, and highly affordable digital gaming services for Filipino gamers. With the massive growth of the Mobile Legends community, we understand how challenging it can be for players to find a trustworthy top-up hub that offers instant delivery without hidden fees.</p>
+        
+        <p>That is why we built this platform to serve as your ultimate digital 'sari-sari store'—a convenient, go-to hub where every transaction is smooth and completely hassle-free. From small diamond packs to heavy gamer bundles, we ensure you get the absolute best value for your money.</p>
+
+        <h3>Our Commitment</h3>
+        <p>Beyond running a store, our top priority is building lasting community trust. We are fully committed to transparent pricing, secure payment processing via trusted channels like GCash, Maya, and QR Ph, and dedicated customer support ready to assist you via email whenever you have questions.</p>
+
+        <!-- PINAGANDANG SECTION -->
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-icon">🛡️</div>
+                <h4>100%</h4>
+                <p>Safe & Secure</p>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon">⚡</div>
+                <h4>Instant</h4>
+                <p>Delivery Speed</p>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon">💎</div>
+                <h4>Best</h4>
+                <p>Diamond Rates</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+<div class="footer-grid">
+<div>
+    <h3>About Store</h3>
+    <p>Dyasten Sari-Sari Store provides affordable and instant game top up services for Filipino gamers.</p>
+</div>
+<div>
+    <h3>Customer Service</h3>
+    <div class="footer-links">
+        <a href="mailto:dyastensarisaristore@gmail.com">dyastensarisaristore@gmail.com</a>
+    </div>
+</div>
+<div>
+    <h3>Legality</h3>
+    <div class="footer-links">
+        <a href="terms.html">Terms & Conditions</a>
+    </div>
+</div>
+</div>
+<div class="copy">© 2026 DYASTEN SARI-SARI STORE</div>
+</footer>
+
+</body>
+</html>

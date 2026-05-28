@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Services - Dyasten Sari-Sari Store</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#070b16;
+    color:white;
+    line-height: 1.6;
+}
+
+/* HEADER */
+header{
+    background:#0b1220;
+    padding:15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #1e2c4f;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{ display:flex; align-items:center; gap:14px; }
+.new-logo{ position:relative; width:65px; height:65px; display:flex; justify-content:center; align-items:center; }
+.ring{ position:absolute; width:65px; height:65px; border-radius:20px; background: linear-gradient(135deg,#00c6ff,#7f5cff,#00e0ff); transform:rotate(45deg); box-shadow: 0 0 15px #00c6ff, 0 0 35px #7f5cff; }
+.diamond-box{ position:absolute; width:42px; height:42px; border-radius:14px; background:#0b1220; display:flex; justify-content:center; align-items:center; z-index:2; }
+.diamond-box span{ font-size:24px; font-weight:bold; background:linear-gradient(135deg,#00c6ff,#7f5cff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.logo-text h1{ font-size:24px; letter-spacing:2px; font-weight:800; }
+.logo-text p{ color:#66b3ff; font-size:11px; letter-spacing:1px; }
+
+.menu a{ color:white; text-decoration:none; margin:0 10px; font-size:16px; transition: 0.3s; }
+.menu a:hover{ color:#00c6ff; text-shadow: 0 0 8px #00c6ff; }
+
+/* HERO SECTION */
+.hero{
+    background: linear-gradient(rgba(11, 18, 32, 0.6), rgba(7, 11, 22, 0.9));
+    padding: 60px 20px;
+    text-align: center;
+    border-bottom: 1px solid #1e2c4f;
+}
+
+.hero h2{
+    font-size: 38px;
+    background: linear-gradient(135deg, #ffffff, #00c6ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+/* SERVICES GRID */
+.container{ max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.service-card {
+    background: #0f1626;
+    border: 1px solid #1e2c4f;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Para pantay ang haba kahit walang button yung isa */
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: #00c6ff;
+    box-shadow: 0 0 20px rgba(0, 198, 255, 0.3);
+}
+
+.service-content {
+    flex-grow: 1;
+}
+
+.service-icon {
+    width: 60px;
+    height: 60px;
+    background: #16213e;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px auto;
+    font-size: 24px;
+    color: #00c6ff;
+    border: 1px solid #23355e;
+    text-shadow: 0 0 10px #00c6ff;
+}
+
+.service-card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.service-card p {
+    color: #b4c6ef;
+    font-size: 14.5px;
+    margin-bottom: 20px;
+}
+
+.service-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #16213e;
+    border: 1px solid #1e2c4f;
+    color: #00c6ff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+    margin-top: auto;
+}
+
+.service-btn:hover {
+    background: linear-gradient(90deg, #7f5cff, #00c6ff);
+    color: white;
+    box-shadow: 0 0 15px #00c6ff;
+    border-color: transparent;
+}
+
+/* FOOTER */
+footer{ background:#0b1120; padding:35px 20px; margin-top:60px; border-top: 1px solid #1e2c4f; }
+.footer-grid{ display:grid; grid-template-columns: 2fr 1fr 1fr; gap:25px; }
+footer h3{ margin-bottom:12px; color:#64b5ff; font-size: 16px; }
+footer p{ color:#ccc; margin-bottom:10px; font-size: 14px; }
+.footer-links{ display: flex; flex-direction: column; gap: 8px; }
+.footer-links a{ color: #ccc; text-decoration: none; font-size: 14px; transition: 0.3s; }
+.footer-links a:hover{ color: #00c6ff; }
+.copy{ text-align:center; margin-top:35px; color:#888; font-size:14px; border-top: 1px solid #15223b; padding-top: 20px; }
+
+@media(max-width:768px){ .footer-grid{ grid-template-columns: 1fr; gap: 20px; } }
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">
+<div class="new-logo">
+<div class="ring"></div>
+<div class="diamond-box"><span>D</span></div>
+</div>
+<div class="logo-text">
+<h1>DYASTEN</h1>
+<p>SARI-SARI STORE</p>
+</div>
+</div>
+<div class="menu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="mailto:dyastensarisaristore@gmail.com">Contact</a>
+</div>
+</header>
+
+<section class="hero">
+    <h2>Our Premium Services</h2>
+    <p style="color: #8892b0;">We provide the best digital and gaming top-up services tailored just for you.</p>
+</section>
+
+<div class="container">
+    <div class="services-grid">
+        
+        <!-- SERVICE 1 -->
+        <div class="service-card">
+            <div class="service-content">
+                <div class="service-icon">🎮</div>
+                <h3>Game Top-Up</h3>
+                <p>Get your gaming credits instantly! Fast, safe, and automated diamond refills for Mobile Legends at affordable prices to keep you ahead in the game.</p>
+            </div>
+            <a href="index.html" class="service-btn">Top Up Now</a>
+        </div>
+
+        <!-- SERVICE 2 (TINANGGAL ANG BUTTON PERO PINANATILING PANTAY) -->
+        <div class="service-card">
+            <div class="service-content">
+                <div class="service-icon">🔒</div>
+                <h3>Safe Transactions</h3>
+                <p>We prioritize your privacy and account safety. All transactions are completely protected, secure, and safely processed via trusted local channels. Makakasiguro kang ligtas ang iyong gaming ID dito.</p>
+            </div>
+            <!-- Walang button dito, malinis tignan! -->
+        </div>
+
+        <!-- SERVICE 3 -->
+        <div class="service-card">
+            <div class="service-content">
+                <div class="service-icon">✉</div>
+                <h3>Customer Support</h3>
+                <p>May naging problema ba sa transaksyon o may tanong ka tungkol sa mga diamond bundles natin? Mag-email lang kayo para matulungan namin kayo agad.</p>
+            </div>
+            <a href="mailto:dyastensarisaristore@gmail.com" class="service-btn">Email Support</a>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+<div class="footer-grid">
+<div>
+    <h3>About Store</h3>
+    <p>Dyasten Sari-Sari Store provides affordable and instant game top up services for Filipino gamers.</p>
+</div>
+<div>
+    <h3>Customer Service</h3>
+    <div class="footer-links">
+        <a href="mailto:dyastensarisaristore@gmail.com">dyastensarisaristore@gmail.com</a>
+    </div>
+</div>
+<div>
+    <h3>Legality</h3>
+    <div class="footer-links">
+        <a href="terms.html">Terms & Conditions</a>
+    </div>
+</div>
+</div>
+<div class="copy">© 2026 DYASTEN SARI-SARI STORE</div>
+</footer>
+
+</body>
+</html>
